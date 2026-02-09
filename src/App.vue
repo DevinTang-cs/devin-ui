@@ -6,8 +6,16 @@ import DeCollapse from './components/Collapse/DeCollapse.vue';
 import DeCollapseItem from './components/Collapse/DeCollapseItem.vue';
 import DeIcon from './components/Icon/DeIcon.vue';
 import DeTooltip from './components/Tooltip/DeTooltip.vue';
+import type { TooltipInstance } from './components/Tooltip/types';
 const buttonRef = ref<ButtonInstance | null>(null);
 const openedValue = ref(['a'])
+const tooltipRef = ref<TooltipInstance | null>(null)
+const open = () => {
+  tooltipRef.value?.show()
+}
+const close = () => {
+  tooltipRef.value?.hide()
+}
 onMounted(() => {
   console.log(buttonRef.value?.ref);
 })
@@ -97,12 +105,20 @@ onMounted(() => {
       click
     </template>
   </DeTooltip>
+  <DeTooltip trigger="click" manual ref="tooltipRef">
+    <div style="width: 100px; height: 100px; background: pink;"></div>
+    <template #content>
+      manual
+    </template>
+  </DeTooltip>
   <DeTooltip trigger="hover">
     <div style="width: 100px; height: 100px; background: blue;"></div>
     <template #content>
       hover
     </template>
   </DeTooltip>
+  <DeButton type="danger" @click="open">点击显示tooltip</DeButton>
+  <DeButton type="info" @click="close">点击消失tooltip</DeButton>
 </template>
 
 
