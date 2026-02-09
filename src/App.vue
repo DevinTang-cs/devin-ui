@@ -5,6 +5,7 @@ import type { ButtonInstance } from './components/Button/types';
 import DeCollapse from './components/Collapse/DeCollapse.vue';
 import DeCollapseItem from './components/Collapse/DeCollapseItem.vue';
 import DeIcon from './components/Icon/DeIcon.vue';
+import DeTooltip from './components/Tooltip/DeTooltip.vue';
 const buttonRef = ref<ButtonInstance | null>(null);
 const openedValue = ref(['a'])
 onMounted(() => {
@@ -89,7 +90,21 @@ onMounted(() => {
   <DeIcon icon="arrow-left" size="2xl" type="warning" />
   <DeIcon icon="arrow-right" size="2xl" type="info" />
   <DeIcon icon="arrow-right" size="2xl" type="info" color="orange" />
+
+  <DeTooltip trigger="click">
+    <div style="width: 100px; height: 100px; background: red;"></div>
+    <template #content>
+      click
+    </template>
+  </DeTooltip>
+  <DeTooltip trigger="hover">
+    <div style="width: 100px; height: 100px; background: blue;"></div>
+    <template #content>
+      hover
+    </template>
+  </DeTooltip>
 </template>
+
 
 <style scoped>
 
