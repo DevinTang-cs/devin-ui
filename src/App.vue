@@ -9,6 +9,8 @@ import DeTooltip from './components/Tooltip/DeTooltip.vue';
 import type { TooltipInstance } from './components/Tooltip/types';
 import DeDropdown from './components/Dropdown/DeDropdown.vue';
 import type { MenuOption } from './components/Dropdown/types';
+// import DeMessage from './components/Message/DeMessage.vue';
+import { createMessage } from './components/Message/method';
 const buttonRef = ref<ButtonInstance | null>(null);
 const openedValue = ref(['a'])
 const tooltipRef = ref<TooltipInstance | null>(null)
@@ -20,6 +22,12 @@ const close = () => {
 }
 onMounted(() => {
   console.log(buttonRef.value?.ref);
+  createMessage({
+    message: 'fuck world',
+    type: 'success',
+    duration: 1000,
+    showClose: true
+  })
 })
 
 const options: MenuOption[] = [
@@ -152,6 +160,9 @@ const options: MenuOption[] = [
       <div style="width: 100px; height: 100px; background: red;"></div>
     </DeDropdown>
   </div>
+
+  <!-- <DeMessage message="hello world" :duration="0" :show-close="true"></DeMessage> -->
+
 </template>
 
 
