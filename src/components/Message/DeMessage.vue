@@ -1,12 +1,14 @@
 <template>
   <div
     class="de-message"
+    ref="messageRef"
     v-show="visible"
     role="alert"
     :class="{
       'is-close': showClose,
       [`de-message--${type}`]: type
     }"
+    :style="cssStyle"
   >
     <div class="de-message__content">
       <slot>
@@ -23,14 +25,31 @@
 import type { MessageProps } from './types';
 import RenderVnode from '../Common/RenderVnode';
 import DeIcon from '../Icon/DeIcon.vue';
-import { onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { getLastBottomOffset } from './method';
 
 const props = withDefaults(defineProps<MessageProps>(), {
   duration: 3000,
   type: 'info',
+  offset: 20
 })
 
 const visible = ref(false)
+const messageRef = ref<HTMLDivElement>()
+// 计算偏移高度
+// 这个组件的高度
+const height = ref(0)
+// 上一个最下面的高度
+const lastOffset = computed(() => getLastBottomOffset())
+// 这个元素的top
+const topOffset = computed(() => lastOffset.value + props.offset)
+// 为下一个元素预留的offset，同样是它低端的bottom值
+const bottomOffset = computed(() => topOffset.value + height.value)
+const cssStyle = computed(() => {
+  return {
+    top: `${topOffset.value}px`
+  }
+})
 
 const startTimer = () => {
   if(props.duration === 0) return
@@ -39,15 +58,20 @@ const startTimer = () => {
   }, props.duration)
 }
 
-onMounted(() => {
+onMounted(async() => {
   visible.value = true
   startTimer()
+  await nextTick()
+  height.value = messageRef.value!.getBoundingClientRect().height
 })
 
 watch(() => visible.value, newValue => {
   if(!newValue) {
     props.onDestroy()
   }
+})
+defineExpose({
+  bottomOffset
 })
 </script>
 

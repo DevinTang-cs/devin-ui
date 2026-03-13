@@ -25,7 +25,13 @@ onMounted(() => {
   createMessage({
     message: 'fuck world',
     type: 'success',
-    duration: 1000,
+    duration: 0,
+    showClose: true
+  })
+  createMessage({
+    message: 'hello world',
+    type: 'success',
+    duration: 0,
     showClose: true
   })
 })

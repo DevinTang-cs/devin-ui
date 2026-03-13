@@ -6,6 +6,13 @@ export interface MessageProps {
   showClose?: boolean;
   type?: 'success' | 'warning' | 'info' | 'error';
   onDestroy: () => void;
+  offset?: number;
 }
 
 export type CreateMessageProps = Omit<MessageProps, 'onDestroy'>
+
+export interface MessageContext {
+  id: string;
+  vnode: VNode;
+  props: MessageProps;
+}
