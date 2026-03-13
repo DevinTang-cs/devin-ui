@@ -11,6 +11,7 @@
     :style="cssStyle"
   >
     <div class="de-message__content">
+      {{ offset }} - {{ height }} - {{ topOffset }} - {{ bottomOffset }}
       <slot>
         <RenderVnode v-if="message" :v-node="message"></RenderVnode>
       </slot>
@@ -40,7 +41,7 @@ const messageRef = ref<HTMLDivElement>()
 // 这个组件的高度
 const height = ref(0)
 // 上一个最下面的高度
-const lastOffset = computed(() => getLastBottomOffset())
+const lastOffset = computed(() => getLastBottomOffset(props.id))
 // 这个元素的top
 const topOffset = computed(() => lastOffset.value + props.offset)
 // 为下一个元素预留的offset，同样是它低端的bottom值
