@@ -111,7 +111,7 @@ onMounted(() => {
       manual
     </template>
   </DeTooltip>
-  <DeTooltip trigger="hover">
+  <DeTooltip trigger="hover" :open-delay="1000" :close-delay="1000">
     <div style="width: 100px; height: 100px; background: blue;"></div>
     <template #content>
       hover

@@ -11,26 +11,32 @@
     >
       <slot />
     </div>
-    <div
+    <Transition :name="transition">
+      <div
       class="de-tooltip__popper"
       ref="popperNode"
       v-if="isOpen"
-    >
-      <slot name="content">
-        {{ content }}
-      </slot>
-    </div>
+      >
+        <slot name="content">
+          {{ content }}
+        </slot>
+      </div>
+    </Transition>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onUnmounted, reactive, ref, watch } from 'vue';
+import { computed, onUnmounted, reactive, ref, watch } from 'vue';
 import type { TooltipEmits, TooltipInstance, TooltipProps } from './types';
 import { createPopper, type Instance } from '@popperjs/core';
 import { useClickOutside } from '@/hooks/useClickOutside';
+import { debounce } from 'lodash-es';
 const props = withDefaults(defineProps<TooltipProps>(), {
   placement: 'bottom',
   trigger: 'hover',
+  transition: 'fade',
+  openDelay: 0,
+  closeDelay: 0
 })
 
 const emits = defineEmits<TooltipEmits>()
@@ -41,12 +47,15 @@ const popperNode = ref<HTMLElement>()
 const triggerNode = ref<HTMLElement>()
 const popperContainerNode = ref<HTMLElement>()
 let popperInstance: null | Instance = null
-let events: Record<string, any> = reactive({})
-let outEvents: Record<string, any> = reactive({})
-const togglePopper = () => {
-  isOpen.value = !isOpen.value
-  emits('visible-change', isOpen.value)
-}
+let events: Record<string, () => void> = reactive({})
+let outEvents: Record<string, () => void> = reactive({})
+
+const propperOptions = computed(() => {
+  return {
+    placements: props.placement,
+    ...props.propperOptions
+  }
+})
 
 const open = () => {
   isOpen.value = true
@@ -57,17 +66,38 @@ const close = () => {
   emits('visible-change', false)
 }
 
+const openDebounce = debounce(open, props.openDelay)
+const closeDebounce = debounce(close, props.closeDelay)
+
+const openFinal = () => {
+  closeDebounce.cancel()
+  openDebounce()
+}
+
+const closeFinal = () => {
+  openDebounce.cancel()
+  closeDebounce()
+}
+
+const togglePopper = () => {
+  if(isOpen.value) {
+    closeFinal()
+  } else {
+    openFinal()
+  }
+}
+
 useClickOutside(popperContainerNode, () => {
   if(props.trigger === 'click' && isOpen.value && !props.manual) {
-    close()
+    closeFinal()
   }
 })
 
 const attachEvents = () => {
   if(props.trigger === 'hover') {
-    events['mouseenter'] = open
+    events['mouseenter'] = openFinal
     // events['mouseleave'] = close
-    outEvents['mouseleave'] = close
+    outEvents['mouseleave'] = closeFinal
   } else if(props.trigger === 'click') {
     events['click'] = togglePopper
   }
@@ -94,9 +124,7 @@ watch(() => props.trigger, (newTrigger, oldTrigger) => {
 watch(isOpen, newValue => {
   if(newValue) {
     if(triggerNode.value && popperNode.value) {
-      popperInstance = createPopper(triggerNode.value, popperNode.value, {
-        placement: props.placement
-      })
+      popperInstance = createPopper(triggerNode.value, popperNode.value, propperOptions.value)
     } else {
       popperInstance?.destroy()
     }
@@ -108,8 +136,8 @@ onUnmounted(() => {
 })
 
 defineExpose<TooltipInstance>({
-  'show': open,
-  'hide': close
+  'show': openDebounce,
+  'hide': closeDebounce
 })
 </script>
 
