@@ -53,7 +53,7 @@ let outEvents: Record<string, () => void> = reactive({})
 
 const propperOptions = computed(() => {
   return {
-    placements: props.placement,
+    placement: props.placement,
     modifiers: [
       {
         name: 'offset',

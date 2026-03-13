@@ -61,8 +61,8 @@ const itemClick = (e: MenuOption) => {
 }
 
 defineExpose({
-  show: tooltipRef.value?.hide,
-  hide: tooltipRef.value?.hide,
+  show: () => tooltipRef.value?.show(),
+  hide: () => tooltipRef.value?.hide(),
 })
 </script>
 

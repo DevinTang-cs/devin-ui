@@ -147,9 +147,11 @@ const options: MenuOption[] = [
   <DeButton type="danger" @click="open">点击显示tooltip</DeButton>
   <DeButton type="info" @click="close">点击消失tooltip</DeButton>
 
-  <DeDropdown :menu-options="options" trigger="click">
-    <div style="width: 100px; height: 100px; background: red;"></div>
-  </DeDropdown>
+  <div>
+    <DeDropdown :menu-options="options" trigger="click" placement="right">
+      <div style="width: 100px; height: 100px; background: red;"></div>
+    </DeDropdown>
+  </div>
 </template>
 
 
