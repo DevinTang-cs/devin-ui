@@ -7,6 +7,8 @@ import DeCollapseItem from './components/Collapse/DeCollapseItem.vue';
 import DeIcon from './components/Icon/DeIcon.vue';
 import DeTooltip from './components/Tooltip/DeTooltip.vue';
 import type { TooltipInstance } from './components/Tooltip/types';
+import DeDropdown from './components/Dropdown/DeDropdown.vue';
+import type { MenuOption } from './components/Dropdown/types';
 const buttonRef = ref<ButtonInstance | null>(null);
 const openedValue = ref(['a'])
 const tooltipRef = ref<TooltipInstance | null>(null)
@@ -19,6 +21,31 @@ const close = () => {
 onMounted(() => {
   console.log(buttonRef.value?.ref);
 })
+
+const options: MenuOption[] = [
+  {
+    label: '选项一',
+    key: 'a'
+  },
+  {
+    label: '选项二',
+    key: 'b'
+  },
+  {
+    label: '选项三',
+    key: 'c',
+    divided: true
+  },
+  {
+    label: '选项四',
+    key: 'd',
+    disabled: true
+  },
+  {
+    label: '选项五',
+    key: 'e'
+  }
+]
 </script>
 
 <template>
@@ -119,6 +146,10 @@ onMounted(() => {
   </DeTooltip>
   <DeButton type="danger" @click="open">点击显示tooltip</DeButton>
   <DeButton type="info" @click="close">点击消失tooltip</DeButton>
+
+  <DeDropdown :menu-options="options" trigger="click">
+    <div style="width: 100px; height: 100px; background: red;"></div>
+  </DeDropdown>
 </template>
 
 
