@@ -34,6 +34,12 @@ onMounted(() => {
     duration: 0,
     showClose: true
   })
+  createMessage({
+    message: 'hello world',
+    type: 'success',
+    duration: 3000,
+    showClose: true
+  })
 })
 
 const options: MenuOption[] = [

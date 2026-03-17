@@ -9,6 +9,8 @@
       [`de-message--${type}`]: type
     }"
     :style="cssStyle"
+    @mouseenter="clearTimer"
+    @mouseleave="startTimer"
   >
     <div class="de-message__content">
       {{ offset }} - {{ height }} - {{ topOffset }} - {{ bottomOffset }}
@@ -54,11 +56,17 @@ const cssStyle = computed(() => {
   }
 })
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let timer: any
 const startTimer = () => {
   if(props.duration === 0) return
-  setTimeout(() => {
+  timer = setTimeout(() => {
     visible.value = false
   }, props.duration)
+}
+
+function clearTimer() {
+  clearTimeout(timer)
 }
 
 onMounted(async() => {
