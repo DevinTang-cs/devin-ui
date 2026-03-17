@@ -28,6 +28,7 @@ import RenderVnode from '../Common/RenderVnode';
 import DeIcon from '../Icon/DeIcon.vue';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { getLastBottomOffset } from './method';
+import useEventListener from '@/hooks/useEventListener';
 
 const props = withDefaults(defineProps<MessageProps>(), {
   duration: 3000,
@@ -66,6 +67,15 @@ onMounted(async() => {
   await nextTick()
   height.value = messageRef.value!.getBoundingClientRect().height
 })
+
+function keydown(e: Event) {
+  const event = e as KeyboardEvent
+  if(event.code === 'Escape') {
+    visible.value = false
+  }
+}
+
+useEventListener(document, 'keydown', keydown)
 
 watch(() => visible.value, newValue => {
   if(!newValue) {
