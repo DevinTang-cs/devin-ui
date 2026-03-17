@@ -1,41 +1,47 @@
 <template>
-  <div
-    class="de-message"
-    ref="messageRef"
-    v-show="visible"
-    role="alert"
-    :class="{
-      'is-close': showClose,
-      [`de-message--${type}`]: type
-    }"
-    :style="cssStyle"
-    @mouseenter="clearTimer"
-    @mouseleave="startTimer"
+  <Transition
+    :name="transitionName"
+    @after-leave="destoryComponent"
+    @enter="updateHeight"
   >
-    <div class="de-message__content">
-      {{ offset }} - {{ height }} - {{ topOffset }} - {{ bottomOffset }}
-      <slot>
-        <RenderVnode v-if="message" :v-node="message"></RenderVnode>
-      </slot>
+    <div
+      class="de-message"
+      ref="messageRef"
+      v-show="visible"
+      role="alert"
+      :class="{
+        'is-close': showClose,
+        [`de-message--${type}`]: type
+      }"
+      :style="cssStyle"
+      @mouseenter="clearTimer"
+      @mouseleave="startTimer"
+    >
+      <div class="de-message__content">
+        <slot>
+          <RenderVnode v-if="message" :v-node="message"></RenderVnode>
+        </slot>
+      </div>
+      <div class="de-message__close" v-if="showClose">
+        <DeIcon icon="xmark" @click.stop="visible = false" />
+      </div>
     </div>
-    <div class="de-message__close" v-if="showClose">
-      <DeIcon icon="xmark" @click.stop="visible = false" />
-    </div>
-  </div>
+  </Transition>
 </template>
 
 <script setup lang="ts">
 import type { MessageProps } from './types';
 import RenderVnode from '../Common/RenderVnode';
 import DeIcon from '../Icon/DeIcon.vue';
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { getLastBottomOffset } from './method';
 import useEventListener from '@/hooks/useEventListener';
 
 const props = withDefaults(defineProps<MessageProps>(), {
   duration: 3000,
   type: 'info',
-  offset: 20
+  offset: 20,
+  transitionName: 'fade-up'
 })
 
 const visible = ref(false)
@@ -72,8 +78,8 @@ function clearTimer() {
 onMounted(async() => {
   visible.value = true
   startTimer()
-  await nextTick()
-  height.value = messageRef.value!.getBoundingClientRect().height
+  // await nextTick()
+  // height.value = messageRef.value!.getBoundingClientRect().height
 })
 
 function keydown(e: Event) {
@@ -85,11 +91,19 @@ function keydown(e: Event) {
 
 useEventListener(document, 'keydown', keydown)
 
-watch(() => visible.value, newValue => {
-  if(!newValue) {
-    props.onDestroy()
-  }
-})
+// watch(() => visible.value, newValue => {
+//   if(!newValue) {
+//     props.onDestroy()
+//   }
+// })
+function destoryComponent() {
+  props.onDestroy()
+}
+
+function updateHeight() {
+  height.value = messageRef.value!.getBoundingClientRect().height
+}
+
 defineExpose({
   bottomOffset,
   visible
@@ -97,12 +111,5 @@ defineExpose({
 </script>
 
 <style scoped>
-.de-message {
-  width: max-content;
-  position: fixed;
-  left: 50%;
-  top: 20px;
-  transform: translateX(-50%);
-  border: 1px solid blue;
-}
+
 </style>

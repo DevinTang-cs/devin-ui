@@ -9,6 +9,7 @@ export interface MessageProps {
   offset?: number;
   id: string;
   zIndex: number;
+  transitionName?: string
 }
 
 export type CreateMessageProps = Omit<MessageProps, 'onDestroy' | 'id' | 'zIndex'>

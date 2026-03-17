@@ -30,13 +30,13 @@ onMounted(() => {
   })
   createMessage({
     message: 'hello world',
-    type: 'success',
+    type: 'warning',
     duration: 0,
     showClose: true
   })
   createMessage({
     message: 'hello world',
-    type: 'success',
+    type: 'info',
     duration: 3000,
     showClose: true
   })

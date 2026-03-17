@@ -1,0 +1,55 @@
+.de-message {
+  --de-message-bg-color: var(--de-color-info-light-9);
+  --de-message-border-color: var(--de-border-color-lighter);
+  --de-message-padding: 15px 19px;
+  --de-message-close-size: 16px;
+  --de-message-close-icon-color: var(--de-text-color-placeholder);
+  --de-message-close-hover-color: var(--de-text-color-secondary);
+}
+.de-message {
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  box-sizing: border-box;
+  border-radius: var(--de-border-radius-base);
+  border-width: var(--de-border-width);
+  border-style: var(--de-border-style);
+  border-color: var(--de-message-border-color);
+  position: fixed;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+  background-color: var(--de-message-bg-color);
+  padding: var(--de-message-padding);
+  display: flex;
+  align-items: center;
+  transition: top var(--de-transition-duration), opacity var(--de-transition-duration), transform var(--de-transition-duration);
+  .de-message__content {
+    color: var(--de-message-text-color);
+    overflow-wrap: anywhere;
+  }
+  &.is-close .de-message__content {
+    padding-right: 30px;
+  }
+  .de-message__close {
+    display: flex;
+    align-items: center;
+  }
+  .de-message__close svg {
+    cursor: pointer;
+  }
+}
+@each $val in info,success,warning,danger {
+  .de-message--$(val) {
+    --de-message-bg-color: var(--de-color-$(val)-light-9);
+    --de-message-border-color: var(--de-color-$(val)-light-8);
+    --de-message-text-color: var(--de-color-$(val));
+    .de-message__close {
+      --de-icon-color: var(--de-color-$(val));
+    }
+  }
+}
+.de-message.fade-up-enter-from,
+.de-message.fade-up-leave-to {
+  opacity: 0;
+  transform: translate(-50%, -100%);
+}
