@@ -48,7 +48,8 @@ const topOffset = computed(() => lastOffset.value + props.offset)
 const bottomOffset = computed(() => topOffset.value + height.value)
 const cssStyle = computed(() => {
   return {
-    top: `${topOffset.value}px`
+    top: `${topOffset.value}px`,
+    zIndex: props.zIndex
   }
 })
 
@@ -72,7 +73,8 @@ watch(() => visible.value, newValue => {
   }
 })
 defineExpose({
-  bottomOffset
+  bottomOffset,
+  visible
 })
 </script>
 

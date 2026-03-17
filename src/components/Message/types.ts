@@ -8,13 +8,15 @@ export interface MessageProps {
   onDestroy: () => void;
   offset?: number;
   id: string;
+  zIndex: number;
 }
 
-export type CreateMessageProps = Omit<MessageProps, 'onDestroy' | 'id'>
+export type CreateMessageProps = Omit<MessageProps, 'onDestroy' | 'id' | 'zIndex'>
 
 export interface MessageContext {
   id: string;
   vnode: VNode;
   props: MessageProps;
-  vm: ComponentInternalInstance
+  vm: ComponentInternalInstance;
+  destroy: () => void
 }

@@ -1,3 +1,4 @@
+import useZIndex from "@/hooks/useZIndex";
 import DeMessage from "./DeMessage.vue";
 import type { CreateMessageProps, MessageContext } from "./types";
 import { render, h, shallowReactive } from "vue";
@@ -6,6 +7,7 @@ let seed = 1
 const instances: MessageContext[] = shallowReactive([])
 
 export const createMessage = (props: CreateMessageProps) => {
+  const { nextZIndex } = useZIndex()
   const id = `message_${seed++}`
   const container = document.createElement("div");
   const destroy = () => {
@@ -14,10 +16,18 @@ export const createMessage = (props: CreateMessageProps) => {
     instances.splice(idx, 1)
     render(null, container)
   }
+  // 手动调用删除，调整组件中的visible的值
+  const manualDestroy = () => {
+    const instance = instances.find(item => item.id === id)
+    if(instance) {
+      instance.vm.exposed!.visible.value = false
+    }
+  }
   const newProps = {
     ...props,
     onDestroy: destroy,
-    id
+    id,
+    zIndex: nextZIndex()
   }
   const vnode = h(DeMessage, newProps)
   console.log("vnode", vnode)
@@ -28,7 +38,8 @@ export const createMessage = (props: CreateMessageProps) => {
     id,
     vnode,
     props: newProps,
-    vm
+    vm,
+    destroy: manualDestroy
   }
   instances.push(instance)
   return instance
