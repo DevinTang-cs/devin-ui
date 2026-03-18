@@ -41,9 +41,9 @@
           ref="inputRef"
         />
         <!-- suffix slot -->
-        <span class="de-input__suffix" v-if="$slots.suffix || showClear || showPasswordArea">
+        <span class="de-input__suffix" v-if="$slots.suffix || showClear || showPasswordArea" @click="keepFocus">
           <slot name="suffix"></slot>
-          <de-icon icon="circle-xmark" v-if="showClear" class="de-input__clear" @click="clear"></de-icon>
+          <de-icon icon="circle-xmark" v-if="showClear" class="de-input__clear" @click="clear" @mousedown.prevent="NNOP"></de-icon>
           <de-icon
             icon="eye"
             v-if="showPasswordArea && passwordVisible"
@@ -88,7 +88,7 @@
 <script setup lang="ts">
 import DeIcon from '../Icon/DeIcon.vue';
 import type { InputEmits, InputProps } from './types';
-import { computed, ref, useAttrs, watch, type Ref } from 'vue';
+import { computed, ref, useAttrs, watch, type Ref, nextTick } from 'vue';
 
 defineOptions({
   inheritAttrs: false
@@ -116,6 +116,11 @@ const passwordVisible = ref(false)
 const showPasswordArea = computed(() => {
   return props.showPassword && !props.disabled && !!innerValue.value
 })
+
+const keepFocus = async () => {
+  await nextTick()
+  inputRef.value.focus()
+}
 
 const handleInput = () => {
   emits('update:modelValue', innerValue.value)
@@ -151,6 +156,8 @@ const togglePasswordVisible = () => {
 watch(() => props.modelValue, (newValue) => {
   innerValue.value = newValue
 })
+
+const NNOP = () => {}
 
 defineExpose({
   ref: inputRef,
