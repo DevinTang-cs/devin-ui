@@ -11,6 +11,7 @@ import DeDropdown from './components/Dropdown/DeDropdown.vue';
 import type { MenuOption } from './components/Dropdown/types';
 // import DeMessage from './components/Message/DeMessage.vue';
 import { createMessage } from './components/Message/method';
+import DeInput from './components/Input/DeInput.vue';
 const buttonRef = ref<ButtonInstance | null>(null);
 const openedValue = ref(['a'])
 const tooltipRef = ref<TooltipInstance | null>(null)
@@ -66,6 +67,8 @@ const options: MenuOption[] = [
     key: 'e'
   }
 ]
+
+const inputValue = ref('')
 </script>
 
 <template>
@@ -173,7 +176,10 @@ const options: MenuOption[] = [
     </DeDropdown>
   </div>
 
-  <!-- <DeMessage message="hello world" :duration="0" :show-close="true"></DeMessage> -->
+  <DeInput
+    type="text"
+    v-model="inputValue"
+  />
 
 </template>
 
