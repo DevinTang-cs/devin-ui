@@ -1,14 +1,18 @@
+export type SwitchValueType = boolean | string | number
+
 export interface SwitchProps {
-  modelValue: boolean
+  modelValue: SwitchValueType
   disabled?: boolean
   size?: 'small' | 'large'
   activeText?: string
   inactiveText?: string
   name?: string
   id?: string
+  activeValue?: SwitchValueType
+  inactiveValue?: SwitchValueType
 }
 
 export interface SwitchEmits {
-  (e: 'change', value: boolean): void
-  (e: 'update:modelValue', value: boolean): void
+  (e: 'change', value: SwitchValueType): void
+  (e: 'update:modelValue', value: SwitchValueType): void
 }
