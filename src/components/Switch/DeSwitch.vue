@@ -14,6 +14,8 @@
       role='switch'
       :name="name"
       :disabled="disabled"
+      @keydown.enter="switchValue"
+      ref="input"
     />
     <div class="de-switch__core">
       <div class="de-switch__core-action"></div>
@@ -22,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import type { SwitchEmits, SwitchProps } from './types';
 
 defineOptions({
@@ -34,12 +36,26 @@ const emits = defineEmits<SwitchEmits>()
 
 const innerValue = ref(props.modelValue)
 const checked = computed(() => innerValue.value)
+
+const input = ref<HTMLInputElement>()
 const switchValue = () => {
   if(props.disabled) return
   innerValue.value = !checked.value
   emits('update:modelValue', innerValue.value)
   emits('change', innerValue.value)
 }
+
+onMounted(() => {
+  input.value!.checked = checked.value
+})
+
+watch(checked, newValue => {
+  input.value!.checked = newValue
+})
+
+watch(() => props.modelValue, (newValue) => {
+  innerValue.value = newValue
+})
 
 </script>
 
