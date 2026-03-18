@@ -181,6 +181,11 @@ const inputValue = ref('')
     v-model="inputValue"
     clearable
   />
+  <DeInput
+    type="password"
+    v-model="inputValue"
+    show-password
+  />
 
 </template>
 

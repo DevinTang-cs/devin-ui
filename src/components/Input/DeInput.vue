@@ -25,7 +25,7 @@
         </span>
         <input
           class="de-input__inner"
-          :type="type"
+          :type="showPassword ? (passwordVisible ? 'text' : 'password') : type"
           :disabled="disabled"
           v-model="innerValue"
           @input="handleInput"
@@ -33,9 +33,21 @@
           @blur="handleBlur"
         />
         <!-- suffix slot -->
-        <span class="de-input__suffix" v-if="$slots.suffix || showClear">
+        <span class="de-input__suffix" v-if="$slots.suffix || showClear || showPasswordArea">
           <slot name="suffix"></slot>
           <de-icon icon="circle-xmark" v-if="showClear" class="de-input__clear" @click="clear"></de-icon>
+          <de-icon
+            icon="eye"
+            v-if="showPasswordArea && passwordVisible"
+            class="de-input__password"
+            @click="togglePasswordVisible"
+          ></de-icon>
+          <de-icon
+            icon="eye-slash"
+            v-if="showPasswordArea && !passwordVisible"
+            class="de-input__password"
+            @click="togglePasswordVisible"
+          ></de-icon>
         </span>
       </div>
       <!-- append slot -->
@@ -74,6 +86,12 @@ const isFocus = ref(false)
 const showClear = computed(() => {
   return props.clearable && !props.disabled && !!innerValue.value && isFocus.value
 })
+
+const passwordVisible = ref(false)
+const showPasswordArea = computed(() => {
+  return props.showPassword && !props.disabled && !!innerValue.value
+})
+
 const handleInput = () => {
   emits('update:modelValue', innerValue.value)
 }
@@ -89,6 +107,10 @@ const handleBlur = () => {
 const clear = () => {
   innerValue.value = ''
   emits("update:modelValue", '')
+}
+
+const togglePasswordVisible = () => {
+  passwordVisible.value = !passwordVisible.value
 }
 
 watch(() => props.modelValue, (newValue) => {
