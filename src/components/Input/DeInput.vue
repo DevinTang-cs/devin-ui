@@ -8,7 +8,8 @@
       'is-prepend': $slots.prepend,
       'is-append': $slots.append,
       'is-prefix': $slots.prefix,
-      'is-suffix': $slots.suffix
+      'is-suffix': $slots.suffix,
+      'is-focus': isFocus
     }"
   >
     <!-- input -->
@@ -19,20 +20,23 @@
       </div>
       <div class="de-input__wrapper">
         <!-- prefix slot -->
-        <div class="de-input__prefix" v-if="$slots.prefix">
+        <span class="de-input__prefix" v-if="$slots.prefix">
           <slot name="prefix"></slot>
-        </div>
+        </span>
         <input
           class="de-input__inner"
           :type="type"
           :disabled="disabled"
           v-model="innerValue"
           @input="handleInput"
+          @focus="handleFocus"
+          @blur="handleBlur"
         />
         <!-- suffix slot -->
-        <div class="de-input__suffix" v-if="$slots.suffix">
+        <span class="de-input__suffix" v-if="$slots.suffix || showClear">
           <slot name="suffix"></slot>
-        </div>
+          <de-icon icon="circle-xmark" v-if="showClear" class="de-input__clear" @click="clear"></de-icon>
+        </span>
       </div>
       <!-- append slot -->
       <div v-if="$slots.append" class="de-input__append">
@@ -46,14 +50,17 @@
         :disabled="disabled"
         v-model="innerValue"
         @input="handleInput"
+        @focus="handleFocus"
+        @blur="handleBlur"
       />
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
+import DeIcon from '../Icon/DeIcon.vue';
 import type { InputEmits, InputProps } from './types';
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 const props = withDefaults(defineProps<InputProps>(), {
   type: 'text',
@@ -62,9 +69,26 @@ const props = withDefaults(defineProps<InputProps>(), {
 const emits = defineEmits<InputEmits>()
 
 const innerValue = ref(props.modelValue)
+
+const isFocus = ref(false)
+const showClear = computed(() => {
+  return props.clearable && !props.disabled && !!innerValue.value && isFocus.value
+})
 const handleInput = () => {
   emits('update:modelValue', innerValue.value)
-  console.log('input', innerValue.value)
+}
+
+const handleFocus = () => {
+  isFocus.value = true
+}
+
+const handleBlur = () => {
+  isFocus.value = false
+}
+
+const clear = () => {
+  innerValue.value = ''
+  emits("update:modelValue", '')
 }
 
 watch(() => props.modelValue, (newValue) => {

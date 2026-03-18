@@ -179,6 +179,7 @@ const inputValue = ref('')
   <DeInput
     type="text"
     v-model="inputValue"
+    clearable
   />
 
 </template>
