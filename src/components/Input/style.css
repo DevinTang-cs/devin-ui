@@ -1,0 +1,222 @@
+.de-input {
+  --de-input-text-color: var(--de-text-color-regular);
+  --de-input-border: var(--de-border);
+  --de-input-hover-border: var(--de-border-color-hover);
+  --de-input-focus-border: var(--de-color-primary);
+  --de-input-transparent-border: 0 0 0 1px transparent inset;
+  --de-input-border-color: var(--de-border-color);
+  --de-input-border-radius: var(--de-border-radius-base);
+  --de-input-bg-color: var(--de-fill-color-blank);
+  --de-input-icon-color: var(--de-text-color-placeholder);
+  --de-input-placeholder-color: var(--de-text-color-placeholder);
+  --de-input-hover-border-color: var(--de-border-color-hover);
+  --de-input-clear-hover-color: var(--de-text-color-secondary);
+  --de-input-focus-border-color: var(--de-color-primary);
+}
+
+.de-input {
+  --de-input-height: var(--de-component-size);
+  position: relative;
+  font-size: var(--de-font-size-base);
+  display: inline-flex;
+  width: 100%;
+  line-height: var(--de-input-height);
+  box-sizing: border-box;
+  vertical-align: middle;
+  &.is-disabled {
+    cursor: not-allowed;
+    .de-input__wrapper {
+      background-color: var(--de-disabled-bg-color);
+      box-shadow: 0 0 0 1px var(--de-disabled-border-color) inset;
+    }
+    .de-input__inner {
+      color: var(--de-disabled-text-color);
+      -webkit-text-fill-color: var(--de-disabled-text-color);
+      cursor: not-allowed;
+    }
+    .de-textarea__inner {
+      background-color: var(--de-disabled-bg-color);
+      box-shadow: 0 0 0 1px var(--de-disabled-border-color) inset;
+      color: var(--de-disabled-text-color);
+      -webkit-text-fill-color: var(--de-disabled-text-color);
+      cursor: not-allowed;
+    }
+  }
+  &.is-prepend {
+    >.de-input__wrapper {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  }
+  &.is-append {
+    >.de-input__wrapper {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+}
+
+.de-input--large {
+  --de-input-height: var(--de-component-size-large);
+  font-size: 14px;
+  .de-input__wrapper {
+    padding: 1px 15px;
+    .de-input__inner {
+      --de-input-inner-height: calc(var(--de-input-height, 40px) - 2px);
+    }
+  }
+
+}
+.de-input--small {
+  --de-input-height: var(--de-component-size-small);
+  font-size: 12px;
+  .de-input__wrapper {
+    padding: 1px 7px;
+    .de-input__inner {
+      --de-input-inner-height: calc(var(--de-input-height, 24px) - 2px);
+    }
+  }
+}
+.de-input__prefix, .de-input__suffix {
+  display: inline-flex;
+  white-space: nowrap;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  height: 100%;
+  text-align: center;
+  color: var(--de-input-icon-color, var(--de-text-color-placeholder));
+  transition: all var(--de-transition-duration);
+}
+.de-input__prefix {
+  >:first-child {
+    margin-left: 0px !important;
+  }
+  >:last-child {
+    margin-right: 8px !important;
+  }
+}
+.de-input__suffix {
+  >:first-child {
+    margin-left: 8px !important;
+  }
+  >:last-child {
+    margin-right: 0px !important;
+  }
+}
+.de-input__prepend, .de-input__append {
+  background-color: var(--de-fill-color-light);
+  color: var(--de-color-info);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  border-radius: var(--de-input-border-radius);
+  padding: 0 20px;
+  white-space: nowrap;
+}
+.de-input__prepend {
+  border-right: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: 1px 0 0 0 var(--de-input-border-color) inset,0 1px 0 0 var(--de-input-border-color) inset,0 -1px 0 0 var(--de-input-border-color) inset;
+
+}
+.de-input__append {
+  border-left: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  box-shadow: 0 1px 0 0 var(--de-input-border-color) inset,0 -1px 0 0 var(--de-input-border-color) inset,-1px 0 0 0 var(--de-input-border-color) inset;
+  & >.de-input__wrapper {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+}
+
+.de-input--textarea {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  vertical-align: bottom;
+  font-size: var(--de-font-size-base);
+}
+.de-textarea__wrapper {
+  position: relative;
+  display: block;
+  resize: vertical;
+  padding: 5px 11px;
+  line-height: 1.5;
+  box-sizing: border-box;
+  width: 100%;
+  font-size: inherit;
+  font-family: inherit;
+  color: var(--de-input-text-color, var(--de-text-color-regular));
+  background-color: var(--de-input-bg-color, var(--de-fill-color-blank));
+  background-image: none;
+  -webkit-appearance: none;
+  box-shadow: 0 0 0 1px var(--de-input-border-color, var(--de-border-color)) inset;
+  border-radius: var(--de-input-border-radius, var(--de-border-radius-base));
+  transition: var(--de-transition-box-shadow);
+  border: none;
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 1px var(--de-input-focus-border-color) inset;
+  }
+  &::placeholder {
+    color: var(--de-input-placeholder-color);
+  }
+}
+.de-input__wrapper {
+  display: inline-flex;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 11px;
+  background-color: var(--de-input-bg-color, var(--de-fill-color-blank));
+  background-image: none;
+  border-radius: var(--de-input-border-radius, var(--de-border-radius-base));
+  transition: var(--de-transition-box-shadow);
+  box-shadow: 0 0 0 1px var(--de-input-border-color, var(--de-border-color)) inset;
+  &:hover {
+    box-shadow: 0 0 0 1px var(--de-input-hover-border-color) inset;
+  }
+  &.is-focus {
+    box-shadow: 0 0 0 1px var(--de-input-focus-border-color) inset;
+  }
+  .de-input__inner {
+    --de-input-inner-height: calc(var(--de-input-height, 32px) - 2px);
+    width: 100%;
+    flex-grow: 1;
+    -webkit-appearance: none;
+    color: var(--de-input-text-color, var(--de-text-color-regular));
+    font-size: inherit;
+    height: var(--de-input-inner-height);
+    line-height: var(--de-input-inner-height);
+    padding: 0;
+    outline: none;
+    border: none;
+    background: none;
+    box-sizing: border-box;
+    &::placeholder {
+      color: var(--de-input-placeholder-color);
+    }
+  }
+  .de-icon {
+    height: inherit;
+    line-height: inherit;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all var(--de-transition-duration);
+    margin-left: 8px;
+  }
+  .de-input__clear, .de-input__password {
+    color: var(--de-input-icon-color);
+    font-size: 14px;
+    cursor: pointer;
+    &:hover {
+     color: var(--de-input-clear-hover-color);
+    }
+  }
+}
+
