@@ -69,6 +69,10 @@ const options: MenuOption[] = [
 ]
 
 const inputValue = ref('')
+const value1 = ref('')
+const value2 = ref('')
+const value3 = ref('')
+const value4 = ref('')
 </script>
 
 <template>
@@ -187,6 +191,51 @@ const inputValue = ref('')
     show-password
   />
 
+  <DeInput
+    v-model="value1"
+    placeholder="前缀和后缀"
+    clearable
+  >
+    <template #prefix>💰</template>
+    <template #suffix>USD</template>
+  </DeInput>
+
+  <!-- 2️⃣ prepend 和 append -->
+  <DeInput
+    v-model="value2"
+    placeholder="prepend / append"
+    clearable
+  >
+    <template #prepend>http://</template>
+    <template #append>.com</template>
+  </DeInput>
+
+  <!-- 3️⃣ 前缀 + 清空按钮 -->
+  <DeInput
+    v-model="value3"
+    placeholder="前缀 + clear"
+    clearable
+  >
+    <template #prefix>🔑</template>
+  </DeInput>
+
+  <!-- 4️⃣ 密码 + 后缀切换可见 -->
+  <DeInput
+    v-model="value4"
+    type="password"
+    placeholder="密码输入"
+    show-password
+  >
+    <template #suffix>安全</template>
+  </DeInput>
+
+  <!-- 输出值方便测试 -->
+  <div>
+    <p>value1: {{ value1 }}</p>
+    <p>value2: {{ value2 }}</p>
+    <p>value3: {{ value3 }}</p>
+    <p>value4: {{ value4 }}</p>
+  </div>
 </template>
 
 
