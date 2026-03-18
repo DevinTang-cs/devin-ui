@@ -31,6 +31,14 @@
           @input="handleInput"
           @focus="handleFocus"
           @blur="handleBlur"
+          @change="handleChange"
+          :readonly="readonly"
+          :autocomplete="autocomplete"
+          :placeholder="placeholder"
+          :autofocus="autofocus"
+          :form="form"
+          v-bind="attrs"
+          ref="inputRef"
         />
         <!-- suffix slot -->
         <span class="de-input__suffix" v-if="$slots.suffix || showClear || showPasswordArea">
@@ -59,11 +67,19 @@
     <template v-else>
       <textarea
         class="de-textarea__wrapper"
+        v-bind="attrs"
         :disabled="disabled"
         v-model="innerValue"
         @input="handleInput"
         @focus="handleFocus"
         @blur="handleBlur"
+        @change="handleChange"
+        :readonly="readonly"
+        :autocomplete="autocomplete"
+        :placeholder="placeholder"
+        :autofocus="autofocus"
+        :form="form"
+        ref="inputRef"
       />
     </template>
   </div>
@@ -72,13 +88,22 @@
 <script setup lang="ts">
 import DeIcon from '../Icon/DeIcon.vue';
 import type { InputEmits, InputProps } from './types';
-import { computed, ref, watch } from 'vue';
+import { computed, ref, useAttrs, watch, type Ref } from 'vue';
+
+defineOptions({
+  inheritAttrs: false
+})
 
 const props = withDefaults(defineProps<InputProps>(), {
   type: 'text',
+  autocomplete: 'off',
 })
 
 const emits = defineEmits<InputEmits>()
+
+const attrs = useAttrs()
+
+const inputRef = ref() as Ref<HTMLInputElement>
 
 const innerValue = ref(props.modelValue)
 
@@ -94,19 +119,29 @@ const showPasswordArea = computed(() => {
 
 const handleInput = () => {
   emits('update:modelValue', innerValue.value)
+  emits('input', innerValue.value)
 }
 
-const handleFocus = () => {
+const handleChange = () => {
+  emits('change', innerValue.value)
+}
+
+const handleFocus = (e: FocusEvent) => {
   isFocus.value = true
+  emits('focus', e)
 }
 
-const handleBlur = () => {
+const handleBlur = (e: FocusEvent) => {
   isFocus.value = false
+  emits('blur', e)
 }
 
 const clear = () => {
   innerValue.value = ''
   emits("update:modelValue", '')
+  emits('clear')
+  emits('input', '')
+  emits('change', '')
 }
 
 const togglePasswordVisible = () => {
@@ -115,6 +150,10 @@ const togglePasswordVisible = () => {
 
 watch(() => props.modelValue, (newValue) => {
   innerValue.value = newValue
+})
+
+defineExpose({
+  ref: inputRef,
 })
 </script>
 

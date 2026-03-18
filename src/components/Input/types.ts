@@ -5,12 +5,20 @@ export interface InputProps {
   disabled?: boolean
   clearable?: boolean
   showPassword?: boolean
+  placeholder?: string
+  readonly?: boolean
+  autofocus?: boolean
+  autocomplete?: string
+  form?: string
 }
 
 export interface InputEmits {
   (e: 'update:modelValue', value: string): void
+  // 值变化
   (e: 'input', value: string): void
+  // 值改变且blur
   (e: 'change', value: string): void
+  (e: 'focus', value: FocusEvent): void
+  (e: 'blur', value: FocusEvent): void
   (e: 'clear'): void
-  (e: 'enter'): void
 }
