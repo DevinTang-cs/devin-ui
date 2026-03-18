@@ -12,6 +12,7 @@ import type { MenuOption } from './components/Dropdown/types';
 // import DeMessage from './components/Message/DeMessage.vue';
 import { createMessage } from './components/Message/method';
 import DeInput from './components/Input/DeInput.vue';
+import DeSwitch from './components/Switch/DeSwitch.vue';
 const buttonRef = ref<ButtonInstance | null>(null);
 const openedValue = ref(['a'])
 const tooltipRef = ref<TooltipInstance | null>(null)
@@ -236,6 +237,8 @@ const value4 = ref('')
     <p>value3: {{ value3 }}</p>
     <p>value4: {{ value4 }}</p>
   </div>
+
+  <DeSwitch :model-value="true"></DeSwitch>
 </template>
 
 
