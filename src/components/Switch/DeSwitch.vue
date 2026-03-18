@@ -19,6 +19,11 @@
     />
     <div class="de-switch__core">
       <div class="de-switch__core-action"></div>
+      <div class="de-switch__core-inner">
+        <span v-if="activeText || inactiveText" class="de-switch__core-inner-text">
+          {{ checked ? activeText : inactiveText }}
+        </span>
+      </div>
     </div>
   </div>
 </template>

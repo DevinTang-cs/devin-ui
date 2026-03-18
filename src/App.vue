@@ -238,7 +238,7 @@ const value4 = ref('')
     <p>value4: {{ value4 }}</p>
   </div>
 
-  <DeSwitch :model-value="true"></DeSwitch>
+  <DeSwitch :model-value="true" active-text="on" inactive-text="off"></DeSwitch>
 </template>
 
 
