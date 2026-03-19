@@ -13,6 +13,7 @@ import type { MenuOption } from './components/Dropdown/types';
 import { createMessage } from './components/Message/method';
 import DeInput from './components/Input/DeInput.vue';
 import DeSwitch from './components/Switch/DeSwitch.vue';
+import DeSelect from './components/Select/DeSelect.vue';
 const buttonRef = ref<ButtonInstance | null>(null);
 const openedValue = ref(['a'])
 const tooltipRef = ref<TooltipInstance | null>(null)
@@ -70,7 +71,7 @@ const options: MenuOption[] = [
 ]
 
 const inputValue = ref('')
-const value1 = ref('')
+const value1 = ref('a')
 const value2 = ref('')
 const value3 = ref('')
 const value4 = ref('')
@@ -239,6 +240,15 @@ const value4 = ref('')
   </div>
 
   <DeSwitch :model-value="true" active-text="on" inactive-text="off"></DeSwitch>
+  <DeSelect
+    v-model="value1"
+    :options="[
+      { label: '选项一', value: 'a' },
+      { label: '选项二', value: 'b' },
+      { label: '选项三', value: 'c' },
+    ]"
+  >
+  </DeSelect>
 </template>
 
 
