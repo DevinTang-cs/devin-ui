@@ -246,6 +246,7 @@ const value4 = ref('')
       { label: '选项一', value: 'a' },
       { label: '选项二', value: 'b' },
       { label: '选项三', value: 'c' },
+      { label: '选项四', value: 'd', disabled: true },
     ]"
   >
   </DeSelect>

@@ -10,11 +10,15 @@
       placement="bottom-start"
       manual
       ref="tooltipRef"
+      :propper-options="popperOption"
+      @click-outside="controlDropDown(false)"
     >
       <DeInput
         v-model="states.inputValue"
         :disabled="disabled"
         :placeholder="placeholder"
+        readonly
+        ref="inputRef"
       />
       <template #content>
         <ul class="de-select__menu">
@@ -40,6 +44,7 @@ import DeInput from '../Input/DeInput.vue';
 import DeTooltip from '../Tooltip/DeTooltip.vue';
 import type { SelectEmits, SelectOption, SelectProps, SelectStates } from './types';
 import type { TooltipInstance } from '../Tooltip/types';
+import type { InputInstance } from '../Input/types';
 
 const findOption = (value: string) => {
   const option = props.options.find(option => option.value === value)
@@ -55,6 +60,28 @@ const states = reactive<SelectStates>({
 })
 const tooltipRef = ref() as Ref<TooltipInstance>
 const isDropdownShow = ref(false)
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const popperOption: any = {
+  modifiers: [
+    {
+      name: 'offset',
+      options: {
+        offset: [0, 9],
+      },
+    },
+    {
+      name: 'sameWidth',
+      enabled: true,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      fn: ({state}: {state: any}) => {
+        state.styles.popper.width = `${state.rects.reference.width}px`
+      },
+      phase: 'beforeWrite',
+      requires: ['computedStyles'],
+    }
+  ]
+}
+const inputRef = ref() as Ref<InputInstance>
 
 const controlDropDown = (show: boolean) => {
   if(show) {
@@ -82,6 +109,7 @@ const itemSelect = (e: SelectOption) => {
   emits('change', e.value)
   emits('update:modelValue', e.value)
   controlDropDown(false)
+  inputRef.value.ref.focus()
 }
 </script>
 
