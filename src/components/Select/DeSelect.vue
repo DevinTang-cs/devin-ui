@@ -20,7 +20,7 @@
         :disabled="disabled"
         :placeholder="filteredPlaceHolder"
         :readonly="!filterable || !isDropdownShow"
-        @input="onFilter"
+        @input="debounceOnFilter"
         ref="inputRef"
       >
         <template #suffix>
@@ -62,7 +62,7 @@ import type { TooltipInstance } from '../Tooltip/types';
 import type { InputInstance } from '../Input/types';
 import DeIcon from '../Icon/DeIcon.vue';
 import RenderVnode from '../Common/RenderVnode';
-import { isFunction } from 'lodash-es';
+import { debounce, isFunction } from 'lodash-es';
 
 const findOption = (value: string) => {
   const option = props.options.find(option => option.value === value)
@@ -71,6 +71,9 @@ const findOption = (value: string) => {
 
 const props = withDefaults(defineProps<SelectProps>(),{
   options: () => []
+})
+const timeout = computed(() => {
+  return props.remote ? 300 : 0
 })
 const emits = defineEmits<SelectEmits>()
 const initialOption = findOption(props.modelValue)
@@ -132,6 +135,10 @@ const generateFilterOptions = async (searchValue: string) => {
 const onFilter = () => {
   generateFilterOptions(states.inputValue)
 }
+
+const debounceOnFilter = debounce(() => {
+  onFilter()
+}, timeout.value)
 
 const filteredPlaceHolder = computed(() => {
   return (props.filterable && states.selectedOption && isDropdownShow.value) ?

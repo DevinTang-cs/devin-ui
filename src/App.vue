@@ -75,6 +75,21 @@ const value1 = ref('a')
 const value2 = ref('')
 const value3 = ref('')
 const value4 = ref('')
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const handleFetch = (query: any) => {
+  if(!query) return Promise.resolve([])
+  return fetch(`https://api.github.com/search/repositories?q=${query}`)
+  .then(res => res.json())
+  .then(res => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return res.items.slice(0, 10).map((item: any) => ({
+      label: item.name,
+      value: item.node_id
+    }))
+  })
+}
+
 </script>
 
 <template>
@@ -261,6 +276,13 @@ const value4 = ref('')
     ]"
     filterable
     placeholder="123"
+  >
+  </DeSelect>
+  <DeSelect
+    v-model="value3"
+    remote
+    filterable
+    :remote-method="handleFetch"
   >
   </DeSelect>
 </template>
