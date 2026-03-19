@@ -136,6 +136,7 @@ const generateFilterOptions = async (searchValue: string) => {
   } else {
     filteredOptions.value = props.options.filter(option => option.label.includes(searchValue))
   }
+  states.highlightIndex = -1
 }
 
 const onFilter = () => {
@@ -168,6 +169,7 @@ const controlDropDown = (show: boolean) => {
     if(props.filterable) {
       states.inputValue = states.selectedOption ? states.selectedOption.label : ''
     }
+    states.highlightIndex = -1
   }
   isDropdownShow.value = show
   emits('visible-change', show)
