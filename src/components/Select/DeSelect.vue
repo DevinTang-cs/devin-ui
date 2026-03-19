@@ -36,7 +36,8 @@
               :id="`select-item-${item.value}`"
               @click.stop="itemSelect(item)"
             >
-              {{ item.label }}
+              <!-- {{ item.label }} -->
+              <RenderVnode :vNode="renderLabel ? renderLabel(item) : item.label"></RenderVnode>
             </li>
           </template>
         </ul>
@@ -53,6 +54,7 @@ import type { SelectEmits, SelectOption, SelectProps, SelectStates } from './typ
 import type { TooltipInstance } from '../Tooltip/types';
 import type { InputInstance } from '../Input/types';
 import DeIcon from '../Icon/DeIcon.vue';
+import type RenderVnode from '../Common/RenderVnode';
 
 const findOption = (value: string) => {
   const option = props.options.find(option => option.value === value)
