@@ -10,7 +10,8 @@ export interface SelectProps {
   // v-model
   modelValue: string;
   // 选项
-  options: SelectOption[];
+  // 开启了远程数据源模式时，options不传也是ok的
+  options?: SelectOption[];
   // 一些基本表单属性
   placeholder?: string;
   disabled?: boolean;
@@ -18,15 +19,19 @@ export interface SelectProps {
   renderLabel?: RenderLabelFunc
   filterable?: boolean;
   filterMethod?: CustomFilterFunc;
+  remote?: boolean;
+  remoteMethod?: CustomRemoteMethod;
 }
 export interface SelectStates {
   inputValue: string;
   selectedOption: null | SelectOption;
   mouseHover: boolean;
+  loading: boolean;
 }
 
 export type RenderLabelFunc = (option: SelectOption) => VNode
 export type CustomFilterFunc = (value: string) => SelectOption[]
+export type CustomRemoteMethod = (value: string) => Promise<SelectOption[]>
 
 export interface SelectEmits {
   (e:'change', value: string) : void;

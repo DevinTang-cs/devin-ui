@@ -63,13 +63,16 @@ const findOption = (value: string) => {
   return option ? option : null
 }
 
-const props = defineProps<SelectProps>()
+const props = withDefaults(defineProps<SelectProps>(),{
+  options: () => []
+})
 const emits = defineEmits<SelectEmits>()
 const initialOption = findOption(props.modelValue)
 const states = reactive<SelectStates>({
   inputValue: initialOption ? initialOption.label : '',
   selectedOption: initialOption,
-  mouseHover: false
+  mouseHover: false,
+  loading: false
 })
 const tooltipRef = ref() as Ref<TooltipInstance>
 const isDropdownShow = ref(false)
@@ -101,10 +104,20 @@ watch(() => props.options, (newOptions: SelectOption[]) => {
   filteredOptions.value = newOptions
 })
 
-const generateFilterOptions = (searchValue: string) => {
+const generateFilterOptions = async (searchValue: string) => {
   if(!props.filterable) return
   if(props.filterMethod && isFunction(props.filterMethod)) {
     filteredOptions.value = props.filterMethod(searchValue)
+  } else if(props.remote && props.remoteMethod && isFunction(props.remoteMethod)) {
+    states.loading = true
+    try {
+      filteredOptions.value = await props.remoteMethod(searchValue)
+    } catch(e) {
+      console.log(e)
+      filteredOptions.value = []
+    } finally {
+      states.loading = false
+    }
   } else {
     filteredOptions.value = props.options.filter(option => option.label.includes(searchValue))
   }
