@@ -248,6 +248,7 @@ const value4 = ref('')
       { label: '选项三', value: 'c' },
       { label: '选项四', value: 'd', disabled: true },
     ]"
+    clearable
   >
   </DeSelect>
 </template>

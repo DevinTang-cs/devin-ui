@@ -5,6 +5,8 @@
       'is-disabled': disabled
     }"
     @click="toggleDropdown"
+    @mouseenter="states.mouseHover = true"
+    @mouseleave="states.mouseHover = false"
   >
     <DeTooltip
       placement="bottom-start"
@@ -21,7 +23,8 @@
         ref="inputRef"
       >
         <template #suffix>
-          <DeIcon icon="angle-down" class="header-angle" :class="{ 'is-active': isDropdownShow }"></DeIcon>
+          <DeIcon icon="circle-xmark" v-if="showClearIcon" class="de-input__clear" @click="onClear" @mousedown.prevent="NNOP"/>
+          <DeIcon icon="angle-down" v-else class="header-angle" :class="{ 'is-active': isDropdownShow }"></DeIcon>
         </template>
       </DeInput>
       <template #content>
@@ -29,7 +32,7 @@
           <template v-for="(item, index) in options" :key="index">
             <li
               class="de-select__menu-item"
-              :class="{ 'is-disabled': disabled, 'is-selected': states.selectedOption?.value === item.value }"
+              :class="{ 'is-disabled': item.disabled, 'is-selected': states.selectedOption?.value === item.value }"
               :id="`select-item-${item.value}`"
               @click.stop="itemSelect(item)"
             >
@@ -43,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref, type Ref } from 'vue';
+import { computed, reactive, ref, type Ref } from 'vue';
 import DeInput from '../Input/DeInput.vue';
 import DeTooltip from '../Tooltip/DeTooltip.vue';
 import type { SelectEmits, SelectOption, SelectProps, SelectStates } from './types';
@@ -61,7 +64,8 @@ const emits = defineEmits<SelectEmits>()
 const initialOption = findOption(props.modelValue)
 const states = reactive<SelectStates>({
   inputValue: initialOption ? initialOption.label : '',
-  selectedOption: initialOption
+  selectedOption: initialOption,
+  mouseHover: false
 })
 const tooltipRef = ref() as Ref<TooltipInstance>
 const isDropdownShow = ref(false)
@@ -97,6 +101,24 @@ const controlDropDown = (show: boolean) => {
   isDropdownShow.value = show
   emits('visible-change', show)
 }
+
+const showClearIcon = computed(() => {
+  // hover
+  // clearable true
+  // inputValue&&selection（必须有选项）
+  // input值不为空
+  return props.clearable && states.mouseHover && states.selectedOption && states.inputValue.trim() !== ''
+})
+
+const onClear = () => {
+  states.inputValue = ''
+  states.selectedOption = null
+  emits('clear')
+  emits('change', '')
+  emits('update:modelValue', '')
+}
+
+const NNOP = () => {}
 
 const toggleDropdown = () => {
   if(props.disabled) return
