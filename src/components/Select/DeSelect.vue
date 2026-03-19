@@ -18,8 +18,8 @@
       <DeInput
         v-model="states.inputValue"
         :disabled="disabled"
-        :placeholder="placeholder"
-        :readonly="!filterable"
+        :placeholder="filteredPlaceHolder"
+        :readonly="!filterable || !isDropdownShow"
         @input="onFilter"
         ref="inputRef"
       >
@@ -114,11 +114,28 @@ const onFilter = () => {
   generateFilterOptions(states.inputValue)
 }
 
+const filteredPlaceHolder = computed(() => {
+  return (props.filterable && states.selectedOption && isDropdownShow.value) ?
+    states.selectedOption.label : props.placeholder
+})
+
 const controlDropDown = (show: boolean) => {
   if(show) {
+    // filter
+    // 之前选择过
+    if(props.filterable && states.selectedOption){
+      states.inputValue = ''
+    }
     tooltipRef.value.show()
+    if(props.filterable) {
+      generateFilterOptions(states.inputValue)
+    }
   } else {
     tooltipRef.value.hide()
+    // blur将之前选择的值回灌
+    if(props.filterable) {
+      states.inputValue = states.selectedOption ? states.selectedOption.label : ''
+    }
   }
   isDropdownShow.value = show
   emits('visible-change', show)

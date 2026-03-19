@@ -260,6 +260,7 @@ const value4 = ref('')
       { label: '选项四', value: 'd', disabled: true },
     ]"
     filterable
+    placeholder="123"
   >
   </DeSelect>
 </template>
