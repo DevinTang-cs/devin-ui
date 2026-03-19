@@ -19,7 +19,11 @@
         :placeholder="placeholder"
         readonly
         ref="inputRef"
-      />
+      >
+        <template #suffix>
+          <DeIcon icon="angle-down" class="header-angle" :class="{ 'is-active': isDropdownShow }"></DeIcon>
+        </template>
+      </DeInput>
       <template #content>
         <ul class="de-select__menu">
           <template v-for="(item, index) in options" :key="index">
@@ -45,6 +49,7 @@ import DeTooltip from '../Tooltip/DeTooltip.vue';
 import type { SelectEmits, SelectOption, SelectProps, SelectStates } from './types';
 import type { TooltipInstance } from '../Tooltip/types';
 import type { InputInstance } from '../Input/types';
+import DeIcon from '../Icon/DeIcon.vue';
 
 const findOption = (value: string) => {
   const option = props.options.find(option => option.value === value)
