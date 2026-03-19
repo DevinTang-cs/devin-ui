@@ -213,7 +213,15 @@ const itemSelect = (e: SelectOption) => {
 const handleKeyDown = (e: KeyboardEvent) => {
   switch(e.key) {
     case 'Enter':
-      toggleDropdown()
+      if(!isDropdownShow.value){
+        controlDropDown(true)
+      } else {
+        if(states.highlightIndex > -1 && filteredOptions.value[states.highlightIndex]){
+          itemSelect(filteredOptions.value[states.highlightIndex]!)
+        } else {
+          controlDropDown(false)
+        }
+      }
       break
     case 'Escape':
       if(isDropdownShow.value) {
@@ -233,8 +241,8 @@ const handleKeyDown = (e: KeyboardEvent) => {
     case 'ArrowDown':
       e.preventDefault()
       if(filteredOptions.value.length>0){
-        if(states.highlightIndex === 0 || states.highlightIndex === filteredOptions.value.length - 1){
-          states.highlightIndex = filteredOptions.value.length - 1
+        if(states.highlightIndex === -1 || states.highlightIndex === filteredOptions.value.length - 1){
+          states.highlightIndex = 0
         } else {
           states.highlightIndex++
         }
