@@ -19,7 +19,8 @@
         v-model="states.inputValue"
         :disabled="disabled"
         :placeholder="placeholder"
-        readonly
+        :readonly="!filterable"
+        @input="onFilter"
         ref="inputRef"
       >
         <template #suffix>
@@ -29,7 +30,7 @@
       </DeInput>
       <template #content>
         <ul class="de-select__menu">
-          <template v-for="(item, index) in options" :key="index">
+          <template v-for="(item, index) in filteredOptions" :key="index">
             <li
               class="de-select__menu-item"
               :class="{ 'is-disabled': item.disabled, 'is-selected': states.selectedOption?.value === item.value }"
@@ -47,14 +48,15 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref, type Ref } from 'vue';
+import { computed, reactive, ref, type Ref, watch } from 'vue';
 import DeInput from '../Input/DeInput.vue';
 import DeTooltip from '../Tooltip/DeTooltip.vue';
 import type { SelectEmits, SelectOption, SelectProps, SelectStates } from './types';
 import type { TooltipInstance } from '../Tooltip/types';
 import type { InputInstance } from '../Input/types';
 import DeIcon from '../Icon/DeIcon.vue';
-import type RenderVnode from '../Common/RenderVnode';
+import RenderVnode from '../Common/RenderVnode';
+import { isFunction } from 'lodash-es';
 
 const findOption = (value: string) => {
   const option = props.options.find(option => option.value === value)
@@ -93,6 +95,24 @@ const popperOption: any = {
   ]
 }
 const inputRef = ref() as Ref<InputInstance>
+
+const filteredOptions = ref(props.options)
+watch(() => props.options, (newOptions: SelectOption[]) => {
+  filteredOptions.value = newOptions
+})
+
+const generateFilterOptions = (searchValue: string) => {
+  if(!props.filterable) return
+  if(props.filterMethod && isFunction(props.filterMethod)) {
+    filteredOptions.value = props.filterMethod(searchValue)
+  } else {
+    filteredOptions.value = props.options.filter(option => option.label.includes(searchValue))
+  }
+}
+
+const onFilter = () => {
+  generateFilterOptions(states.inputValue)
+}
 
 const controlDropDown = (show: boolean) => {
   if(show) {
