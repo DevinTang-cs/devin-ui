@@ -29,7 +29,13 @@
         </template>
       </DeInput>
       <template #content>
-        <ul class="de-select__menu">
+        <div class="de-select__loading" v-if="states.loading">
+          <DeIcon icon="spinner" spin/>
+        </div>
+        <div class="de-select__nodata" v-else-if="filterable && filteredOptions.length === 0">
+          no data ...
+        </div>
+        <ul class="de-select__menu" v-else>
           <template v-for="(item, index) in filteredOptions" :key="index">
             <li
               class="de-select__menu-item"

@@ -26,6 +26,14 @@
     }
   }
 
+  .de-select__loading, .de-select__nodata {
+    padding: 10px 0;
+    margin: 0;
+    text-align: center;
+    color: var(--de-text-color-secondary);
+    font-size: var(--de-select-font-size);
+  }
+
   .de-input__inner {
     cursor: pointer;
   }
