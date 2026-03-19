@@ -22,6 +22,7 @@
         :readonly="!filterable || !isDropdownShow"
         @input="debounceOnFilter"
         ref="inputRef"
+        @keydown="handleKeyDown"
       >
         <template #suffix>
           <DeIcon icon="circle-xmark" v-if="showClearIcon" class="de-input__clear" @click="onClear" @mousedown.prevent="NNOP"/>
@@ -39,7 +40,11 @@
           <template v-for="(item, index) in filteredOptions" :key="index">
             <li
               class="de-select__menu-item"
-              :class="{ 'is-disabled': item.disabled, 'is-selected': states.selectedOption?.value === item.value }"
+              :class="{
+                'is-disabled': item.disabled,
+                'is-selected': states.selectedOption?.value === item.value,
+                'is-highlighted': states.highlightIndex === index
+              }"
               :id="`select-item-${item.value}`"
               @click.stop="itemSelect(item)"
             >
@@ -81,7 +86,8 @@ const states = reactive<SelectStates>({
   inputValue: initialOption ? initialOption.label : '',
   selectedOption: initialOption,
   mouseHover: false,
-  loading: false
+  loading: false,
+  highlightIndex: -1
 })
 const tooltipRef = ref() as Ref<TooltipInstance>
 const isDropdownShow = ref(false)
@@ -202,6 +208,39 @@ const itemSelect = (e: SelectOption) => {
   emits('update:modelValue', e.value)
   controlDropDown(false)
   inputRef.value.ref.focus()
+}
+
+const handleKeyDown = (e: KeyboardEvent) => {
+  switch(e.key) {
+    case 'Enter':
+      toggleDropdown()
+      break
+    case 'Escape':
+      if(isDropdownShow.value) {
+        controlDropDown(false)
+      }
+      break
+    case 'ArrowUp':
+      if(filteredOptions.value.length>0){
+        if(states.highlightIndex === -1 || states.highlightIndex === 0){
+          states.highlightIndex = filteredOptions.value.length - 1
+        } else {
+          states.highlightIndex--
+        }
+      }
+      break
+    case 'ArrowDown':
+      if(filteredOptions.value.length>0){
+        if(states.highlightIndex === 0 || states.highlightIndex === filteredOptions.value.length - 1){
+          states.highlightIndex = filteredOptions.value.length - 1
+        } else {
+          states.highlightIndex++
+        }
+      }
+      break
+    default:
+      break
+  }
 }
 </script>
 
