@@ -221,6 +221,7 @@ const handleKeyDown = (e: KeyboardEvent) => {
       }
       break
     case 'ArrowUp':
+      e.preventDefault()
       if(filteredOptions.value.length>0){
         if(states.highlightIndex === -1 || states.highlightIndex === 0){
           states.highlightIndex = filteredOptions.value.length - 1
@@ -230,6 +231,7 @@ const handleKeyDown = (e: KeyboardEvent) => {
       }
       break
     case 'ArrowDown':
+      e.preventDefault()
       if(filteredOptions.value.length>0){
         if(states.highlightIndex === 0 || states.highlightIndex === filteredOptions.value.length - 1){
           states.highlightIndex = filteredOptions.value.length - 1
