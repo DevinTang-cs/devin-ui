@@ -276,6 +276,7 @@ const handleFetch = (query: any) => {
     ]"
     filterable
     placeholder="123"
+    @change="(val) => console.log(val)"
   >
   </DeSelect>
   <DeSelect

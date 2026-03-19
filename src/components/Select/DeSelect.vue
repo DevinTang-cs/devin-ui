@@ -202,6 +202,11 @@ const toggleDropdown = () => {
   }
 }
 
+watch(() => props.modelValue, (val) => {
+  const option = findOption(val)
+  states.selectedOption = option
+  states.inputValue = option ? option.label : ''
+})
 const itemSelect = (e: SelectOption) => {
   if(e.disabled) return
   states.inputValue = e.label
