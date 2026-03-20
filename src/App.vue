@@ -94,7 +94,8 @@ const handleFetch = (query: any) => {
 
 const model = reactive({
   email: '',
-  password: ''
+  password: '',
+  test: ''
 })
 const rules = reactive({
   email: [
@@ -105,6 +106,15 @@ const rules = reactive({
     }
   ],
   password: [
+    {
+      required: true,
+      type: 'string' as const,
+      trigger: 'blur',
+      min: 3,
+      max: 5
+    }
+  ],
+  test: [
     {
       required: true,
       type: 'string' as const,
@@ -321,6 +331,12 @@ const rules = reactive({
           <DeButton>{{ label }}</DeButton>
         </template>
         <DeInput placeholder="请输入内容" v-model="model.password" type="password"/>
+      </DeFormItem>
+      <DeFormItem label="test" prop="test">
+        <template #default="{ validate }">
+          <input type="text" v-model="model.test" @blur="validate"/>
+        </template>
+        <!-- <DeInput placeholder="请输入内容" v-model="model.test"/> -->
       </DeFormItem>
       <DeButton type="primary">submit</DeButton>
       <DeButton>reset</DeButton>

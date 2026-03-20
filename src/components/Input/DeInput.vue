@@ -86,9 +86,10 @@
 </template>
 
 <script setup lang="ts">
+import { formItemContextKey } from '../Form/types';
 import DeIcon from '../Icon/DeIcon.vue';
 import type { InputEmits, InputProps } from './types';
-import { computed, ref, useAttrs, watch, type Ref, nextTick } from 'vue';
+import { computed, ref, useAttrs, watch, type Ref, nextTick, inject } from 'vue';
 
 defineOptions({
   inheritAttrs: false
@@ -117,6 +118,12 @@ const showPasswordArea = computed(() => {
   return props.showPassword && !props.disabled && !!innerValue.value
 })
 
+const formItemContext = inject(formItemContextKey)
+
+const runValidation = () => {
+  formItemContext?.validate()
+}
+
 const keepFocus = async () => {
   await nextTick()
   inputRef.value.focus()
@@ -139,6 +146,7 @@ const handleFocus = (e: FocusEvent) => {
 const handleBlur = (e: FocusEvent) => {
   isFocus.value = false
   emits('blur', e)
+  runValidation()
 }
 
 const clear = () => {

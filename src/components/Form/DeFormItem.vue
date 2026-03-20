@@ -14,7 +14,7 @@
       </slot>
     </label>
     <div class="de-form-item__content">
-      <slot></slot>
+      <slot :validate="validate"></slot>
       <div class="de-form-item__error-msg" v-if="validateStatus.state === 'error'">
         {{ validateStatus.errorMsg }}
       </div>
@@ -25,8 +25,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject, reactive } from 'vue';
-import { formContextKey, type FormItemProps, type FormValidateFailure } from './types';
+import { computed, inject, provide, reactive } from 'vue';
+import { formContextKey, formItemContextKey, type FormItemContext, type FormItemProps, type FormValidateFailure } from './types';
 import { isNil } from 'lodash-es';
 import Schema from 'async-validator';
 
@@ -79,6 +79,15 @@ const validate = () => {
     })
   }
 }
+
+const context: FormItemContext = {
+  validate
+}
+
+provide(formItemContextKey, context)
+
+
+
 </script>
 
 <style scoped>
