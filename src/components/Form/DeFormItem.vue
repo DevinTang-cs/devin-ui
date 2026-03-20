@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject, provide, reactive } from 'vue';
+import { computed, inject, onMounted, onUnmounted, provide, reactive } from 'vue';
 import { formContextKey, formItemContextKey, type FormItemContext, type FormItemProps, type FormValidateFailure } from './types';
 import { isNil } from 'lodash-es';
 import Schema from 'async-validator';
@@ -94,12 +94,21 @@ const validate = (trigger?: string) => {
 }
 
 const context: FormItemContext = {
-  validate
+  validate,
+  prop: props.prop || '',
 }
 
 provide(formItemContextKey, context)
 
+onMounted(() => {
+  if(props.prop) {
+    formContext?.addField(context)
+  }
+})
 
+onUnmounted(() => {
+  formContext?.removeField(context)
+})
 
 </script>
 
