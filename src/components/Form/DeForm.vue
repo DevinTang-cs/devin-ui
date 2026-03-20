@@ -7,9 +7,11 @@
 </template>
 
 <script setup lang="ts">
-import type { FormProps } from './types';
+import { provide } from 'vue';
+import { formContextKey, type FormProps } from './types';
 
 const props = defineProps<FormProps>()
+provide(formContextKey, props)
 
 </script>
 

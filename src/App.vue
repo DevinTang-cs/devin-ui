@@ -311,10 +311,10 @@ const rules = reactive({
 
   <div>
     <DeForm :model="model" :rules="rules">
-      <DeFormItem label="the email">
+      <DeFormItem label="the email" prop="email">
         <DeInput placeholder="请输入内容" v-model="model.email" />
       </DeFormItem>
-      <DeFormItem label="the password">
+      <DeFormItem label="the password" prop="password">
         <template #label="{ label }">
           <DeButton>{{ label }}</DeButton>
         </template>
