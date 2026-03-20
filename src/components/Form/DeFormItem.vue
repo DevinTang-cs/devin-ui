@@ -56,6 +56,9 @@ const validateStatus = reactive({
   loading: false,
 })
 
+
+let initialValue: any = null // eslint-disable-line @typescript-eslint/no-explicit-any
+
 const getTriggeredRules = (trigger?: string) => {
   const rules = itemRules.value
   if(rules) {
@@ -71,7 +74,7 @@ const getTriggeredRules = (trigger?: string) => {
 const validate = (trigger?: string) => {
   const modelName = props.prop
   const triggeredRules = getTriggeredRules(trigger)
-  if(triggeredRules.length === 0) return true
+  if(triggeredRules.length === 0) return Promise.resolve(true)
   if(modelName) {
     const validator = new Schema({
       [modelName]: triggeredRules
@@ -92,11 +95,28 @@ const validate = (trigger?: string) => {
       validateStatus.loading = false
     })
   }
+  return Promise.resolve(true)
+}
+
+const clearValidate = () => {
+  validateStatus.state = 'init'
+  validateStatus.errorMsg = ''
+  validateStatus.loading = false
+}
+
+const resetField = () => {
+  clearValidate()
+  const model = formContext?.model
+  if(props.prop && model && !isNil(model[props.prop])) {
+    model[props.prop] = initialValue
+  }
 }
 
 const context: FormItemContext = {
   validate,
   prop: props.prop || '',
+  clearValidate,
+  resetField
 }
 
 provide(formItemContextKey, context)
@@ -104,6 +124,7 @@ provide(formItemContextKey, context)
 onMounted(() => {
   if(props.prop) {
     formContext?.addField(context)
+    initialValue = innerValue.value
   }
 })
 
