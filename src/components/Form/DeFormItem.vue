@@ -77,7 +77,7 @@ const validate = (trigger?: string) => {
       [modelName]: triggeredRules
     })
     validateStatus.loading = true
-    validator.validate({ [modelName]: innerValue.value })
+    return validator.validate({ [modelName]: innerValue.value })
     .then(() => {
       validateStatus.state = 'success'
     })
@@ -86,6 +86,7 @@ const validate = (trigger?: string) => {
       validateStatus.state = 'error'
       validateStatus.errorMsg = (errors && errors.length > 0) ? errors[0]?.message || '' : ''
       console.log('error', error.errors, error.fields)
+      return Promise.reject(error)
     })
     .finally(() => {
       validateStatus.loading = false

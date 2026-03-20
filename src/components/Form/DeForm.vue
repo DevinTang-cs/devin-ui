@@ -9,7 +9,8 @@
 
 <script setup lang="ts">
 import { provide } from 'vue';
-import { formContextKey, type FormContext, type FormItemContext, type FormProps } from './types';
+import { formContextKey, type FormContext, type FormInstance, type FormItemContext, type FormProps, type FormValidateFailure } from './types';
+import type { ValidateFieldsError } from 'async-validator';
 
 const fields: FormItemContext[] = []
 const addField: FormContext['addField'] = (field) => {
@@ -21,8 +22,22 @@ const removeField: FormContext['removeField'] = (field) => {
   }
 }
 
-const validate = () => {
+const validate = async () => {
+  let validattionErrors: ValidateFieldsError = {}
   console.log('fields', fields);
+  for(const field of fields) {
+    try {
+      await field.validate('')
+    } catch (e) {
+      const error = e as FormValidateFailure
+      validattionErrors = {
+        ...validattionErrors,
+        ...error.fields
+      }
+    }
+  }
+  if(Object.keys(validattionErrors).length === 0) return true
+  return Promise.reject(validattionErrors)
 }
 
 const props = defineProps<FormProps>()
@@ -30,6 +45,10 @@ provide(formContextKey, {
   ...props,
   addField,
   removeField
+})
+
+defineExpose<FormInstance>({
+  validate
 })
 
 </script>
