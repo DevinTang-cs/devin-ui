@@ -20,7 +20,6 @@
       </div>
     </div>
     {{ innerValue }} ===== {{ itemRules }}
-    <button @click.prevent="validate">validate</button>
   </div>
 </template>
 
@@ -57,11 +56,25 @@ const validateStatus = reactive({
   loading: false,
 })
 
-const validate = () => {
+const getTriggeredRules = (trigger?: string) => {
+  const rules = itemRules.value
+  if(rules) {
+    return rules.filter(rule => {
+      if(!rule.trigger || !trigger) return true
+      return rule.trigger && rule.trigger === trigger
+    })
+  } else {
+    return []
+  }
+}
+
+const validate = (trigger?: string) => {
   const modelName = props.prop
+  const triggeredRules = getTriggeredRules(trigger)
+  if(triggeredRules.length === 0) return true
   if(modelName) {
     const validator = new Schema({
-      [modelName]: itemRules.value!
+      [modelName]: triggeredRules
     })
     validateStatus.loading = true
     validator.validate({ [modelName]: innerValue.value })

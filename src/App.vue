@@ -334,7 +334,7 @@ const rules = reactive({
       </DeFormItem>
       <DeFormItem label="test" prop="test">
         <template #default="{ validate }">
-          <input type="text" v-model="model.test" @blur="validate"/>
+          <input type="text" v-model="model.test" @blur="validate('change')"/>
         </template>
         <!-- <DeInput placeholder="请输入内容" v-model="model.test"/> -->
       </DeFormItem>

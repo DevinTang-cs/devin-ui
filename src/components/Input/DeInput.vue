@@ -118,10 +118,10 @@ const showPasswordArea = computed(() => {
   return props.showPassword && !props.disabled && !!innerValue.value
 })
 
-const formItemContext = inject(formItemContextKey)
+const formItemContext = inject(formItemContextKey, null)
 
-const runValidation = () => {
-  formItemContext?.validate()
+const runValidation = (trigger?: string) => {
+  formItemContext?.validate(trigger)
 }
 
 const keepFocus = async () => {
@@ -132,10 +132,12 @@ const keepFocus = async () => {
 const handleInput = () => {
   emits('update:modelValue', innerValue.value)
   emits('input', innerValue.value)
+  runValidation('input')
 }
 
 const handleChange = () => {
   emits('change', innerValue.value)
+  runValidation('change')
 }
 
 const handleFocus = (e: FocusEvent) => {
@@ -146,7 +148,7 @@ const handleFocus = (e: FocusEvent) => {
 const handleBlur = (e: FocusEvent) => {
   isFocus.value = false
   emits('blur', e)
-  runValidation()
+  runValidation('blur')
 }
 
 const clear = () => {
