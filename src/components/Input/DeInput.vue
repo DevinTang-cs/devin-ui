@@ -121,7 +121,7 @@ const showPasswordArea = computed(() => {
 const formItemContext = inject(formItemContextKey, null)
 
 const runValidation = (trigger?: string) => {
-  formItemContext?.validate(trigger)
+  formItemContext?.validate(trigger).catch((e) => console.log(e))
 }
 
 const keepFocus = async () => {

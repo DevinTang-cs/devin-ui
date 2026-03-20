@@ -24,7 +24,7 @@
 
 <script setup lang="ts">
 import { computed, inject, onMounted, onUnmounted, provide, reactive } from 'vue';
-import { formContextKey, formItemContextKey, type FormItemContext, type FormItemProps, type FormValidateFailure } from './types';
+import { formContextKey, formItemContextKey, type FormItemContext, type FormItemInstance, type FormItemProps, type FormValidateFailure, type ValidateStatusProp } from './types';
 import { isNil } from 'lodash-es';
 import Schema from 'async-validator';
 
@@ -49,7 +49,7 @@ const itemRules = computed(() => {
   }
 })
 
-const validateStatus = reactive({
+const validateStatus = reactive<ValidateStatusProp>({
   state: 'init',
   errorMsg: '',
   loading: false,
@@ -135,6 +135,13 @@ onMounted(() => {
 
 onUnmounted(() => {
   formContext?.removeField(context)
+})
+
+defineExpose<FormItemInstance>({
+  validateStatus,
+  validate,
+  resetField,
+  clearValidate
 })
 
 </script>
