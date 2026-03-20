@@ -99,16 +99,18 @@ const model = reactive({
 const rules = reactive({
   email: [
     {
-      type: 'string',
-      requried: true,
+      type: 'string' as const,
+      required: true,
       trigger: 'blur'
     }
   ],
   password: [
     {
       required: true,
-      type: 'string',
-      trigger: 'blur'
+      type: 'string' as const,
+      trigger: 'blur',
+      min: 3,
+      max: 5
     }
   ]
 })
