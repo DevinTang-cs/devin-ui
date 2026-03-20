@@ -14,6 +14,8 @@ import { createMessage } from './components/Message/method';
 import DeInput from './components/Input/DeInput.vue';
 import DeSwitch from './components/Switch/DeSwitch.vue';
 import DeSelect from './components/Select/DeSelect.vue';
+import DeForm from './components/Form/DeForm.vue';
+import DeFormItem from './components/Form/DeFormItem.vue';
 const buttonRef = ref<ButtonInstance | null>(null);
 const openedValue = ref(['a'])
 const tooltipRef = ref<TooltipInstance | null>(null)
@@ -286,6 +288,22 @@ const handleFetch = (query: any) => {
     :remote-method="handleFetch"
   >
   </DeSelect>
+
+  <div>
+    <DeForm>
+      <DeFormItem label="the email">
+        <DeInput placeholder="请输入内容" v-model="value1" />
+      </DeFormItem>
+      <DeFormItem label="the password">
+        <template #label="{ label }">
+          <DeButton>{{ label }}</DeButton>
+        </template>
+        <DeInput placeholder="请输入内容" v-model="value1" type="password"/>
+      </DeFormItem>
+      <DeButton type="primary">submit</DeButton>
+      <DeButton>reset</DeButton>
+    </DeForm>
+  </div>
 </template>
 
 
