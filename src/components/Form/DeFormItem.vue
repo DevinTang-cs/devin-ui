@@ -5,7 +5,7 @@
       'is-error': validateStatus.state === 'error',
       'is-success': validateStatus.state === 'success',
       'is-loading': validateStatus.loading,
-      // 'is-required': isRequired
+      'is-required': isRequired
     }"
   >
     <label class="de-form-item__label">
@@ -19,7 +19,6 @@
         {{ validateStatus.errorMsg }}
       </div>
     </div>
-    {{ innerValue }} ===== {{ itemRules }}
   </div>
 </template>
 
@@ -70,6 +69,12 @@ const getTriggeredRules = (trigger?: string) => {
     return []
   }
 }
+
+const isRequired = computed(() => {
+  return itemRules.value?.some(rule => {
+    return rule.required
+  })
+})
 
 const validate = (trigger?: string) => {
   const modelName = props.prop

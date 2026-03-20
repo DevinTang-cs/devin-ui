@@ -1,0 +1,55 @@
+.de-form {
+  --de-form-label-font-size: var(--de-font-size-base);
+  --de-form-content-font-size: var(--de-font-size-base);
+}
+.de-form-item {
+  display: flex;
+  margin-bottom: 18px;
+  .de-form-item__label {
+    width: 150px;
+    height: 32px;
+    line-height: 32px;
+    padding: 0 12px 0 0;
+    box-sizing: border-box;
+    display: inline-flex;
+    justify-content: flex-end;
+    font-size: var(--de-form-label-font-size);
+    color: var(--de-text-color-regular);
+  }
+  .de-form-item__content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    flex: 1;
+    line-height: 32px;
+    font-size: var(--de-form-content-font-size);
+    min-width: 0;
+    position: relative;
+  }
+  .de-form-item__error-msg {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: 2px;
+    color: var(--de-color-danger);
+    font-size: 12px;
+    line-height: 1;
+  }
+}
+
+.de-form-item.is-error .de-input__wrapper {
+  box-shadow: 0 0 0 1px var(--de-color-danger) inset;
+}
+.de-form-item.is-success .de-input__wrapper {
+  box-shadow: 0 0 0 1px var(--de-color-success) inset;
+}
+.de-form-item.is-required > .de-form-item__label::before {
+  content: "*";
+  color: var(--de-color-danger);
+  margin-right: 4px;
+}
+
+
+
+
+

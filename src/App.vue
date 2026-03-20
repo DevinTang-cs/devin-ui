@@ -93,9 +93,9 @@ const handleFetch = (query: any) => {
 }
 
 const model = reactive({
-  email: '',
-  password: '',
-  test: ''
+  email: '123',
+  password: '1234',
+  test: '123455'
 })
 const rules = reactive({
   email: [
@@ -135,6 +135,9 @@ const validate = async () => {
   }
 }
 
+const reset = () => {
+  formRef.value?.resetFields()
+}
 
 </script>
 
@@ -351,7 +354,7 @@ const validate = async () => {
         <!-- <DeInput placeholder="请输入内容" v-model="model.test"/> -->
       </DeFormItem>
       <DeButton type="primary" @click="validate">submit</DeButton>
-      <DeButton>reset</DeButton>
+      <DeButton @click.prevent="reset">reset</DeButton>
     </DeForm>
     <p>
       model:
