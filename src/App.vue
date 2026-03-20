@@ -124,6 +124,18 @@ const rules = reactive({
     }
   ]
 })
+
+const formRef = ref()
+const validate = async () => {
+  try {
+    await formRef.value?.validate()
+    console.log('ok');
+  } catch (error) {
+    console.log('no', error);
+  }
+}
+
+
 </script>
 
 <template>
@@ -322,7 +334,7 @@ const rules = reactive({
   </DeSelect>
 
   <div>
-    <DeForm :model="model" :rules="rules">
+    <DeForm :model="model" :rules="rules" ref="formRef">
       <DeFormItem label="the email" prop="email">
         <DeInput placeholder="请输入内容" v-model="model.email" />
       </DeFormItem>
@@ -338,7 +350,7 @@ const rules = reactive({
         </template>
         <!-- <DeInput placeholder="请输入内容" v-model="model.test"/> -->
       </DeFormItem>
-      <DeButton type="primary">submit</DeButton>
+      <DeButton type="primary" @click="validate">submit</DeButton>
       <DeButton>reset</DeButton>
     </DeForm>
     <p>
