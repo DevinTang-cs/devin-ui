@@ -7,6 +7,9 @@
 </template>
 
 <script setup lang="ts">
+import type { FormProps } from './types';
+
+const props = defineProps<FormProps>()
 
 </script>
 

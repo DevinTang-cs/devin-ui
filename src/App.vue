@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, reactive } from 'vue';
 import DeButton from './components/Button/DeButton.vue';
 import type { ButtonInstance } from './components/Button/types';
 import DeCollapse from './components/Collapse/DeCollapse.vue';
@@ -92,6 +92,26 @@ const handleFetch = (query: any) => {
   })
 }
 
+const model = reactive({
+  email: '',
+  password: ''
+})
+const rules = reactive({
+  email: [
+    {
+      type: 'string',
+      requried: true,
+      trigger: 'blur'
+    }
+  ],
+  password: [
+    {
+      required: true,
+      type: 'string',
+      trigger: 'blur'
+    }
+  ]
+})
 </script>
 
 <template>
@@ -290,19 +310,23 @@ const handleFetch = (query: any) => {
   </DeSelect>
 
   <div>
-    <DeForm>
+    <DeForm :model="model" :rules="rules">
       <DeFormItem label="the email">
-        <DeInput placeholder="请输入内容" v-model="value1" />
+        <DeInput placeholder="请输入内容" v-model="model.email" />
       </DeFormItem>
       <DeFormItem label="the password">
         <template #label="{ label }">
           <DeButton>{{ label }}</DeButton>
         </template>
-        <DeInput placeholder="请输入内容" v-model="value1" type="password"/>
+        <DeInput placeholder="请输入内容" v-model="model.password" type="password"/>
       </DeFormItem>
       <DeButton type="primary">submit</DeButton>
       <DeButton>reset</DeButton>
     </DeForm>
+    <p>
+      model:
+      <pre>{{ model }}</pre>
+    </p>
   </div>
 </template>
 
