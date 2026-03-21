@@ -10,6 +10,10 @@ import Select from "./components/Select";
 import Switch from "./components/Switch";
 import Tooltip from "./components/Tooltip";
 import './styles/index.css'
+import { library } from '@fortawesome/fontawesome-svg-core'
+import { fas } from '@fortawesome/free-solid-svg-icons'
+// import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+library.add(fas)
 
 const components = [
   Button,
