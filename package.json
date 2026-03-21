@@ -1,8 +1,14 @@
 {
-  "name": "devin-ui",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@devintang/devin-ui",
+  "version": "1.0.0",
   "type": "module",
+  "description": "Vue3 components library",
+  "author": "Devin Tang",
+  "license": "MIT",
+  "keywords": [
+    "Components",
+    "Vue3"
+  ],
   "types": "./dist/types/index.d.ts",
   "files": [
     "dist"
@@ -35,7 +41,8 @@
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
-    "move-style": "move-file dist/es/devin-ui.css dist/index.css"
+    "move-style": "move-file dist/es/devin-ui.css dist/index.css",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.1.0",
