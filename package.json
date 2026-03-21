@@ -3,6 +3,15 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "files": ["dist"],
+  "main": "./dist/devin-ui.umd.cjs",
+  "module": "./dist/devin-ui.js",
+  "exports": {
+    ".": {
+      "import": "./dist/devin-ui.js",
+      "require": "./dist/devin-ui.umd.cjs"
+    }
+  },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },
@@ -27,6 +36,7 @@
   },
   "devDependencies": {
     "@popperjs/core": "^2.11.8",
+    "@rollup/plugin-json": "^6.1.0",
     "@tsconfig/node24": "^24.0.3",
     "@types/lodash-es": "^4.17.12",
     "@types/node": "^24.10.4",
