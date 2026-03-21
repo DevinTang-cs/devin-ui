@@ -33,7 +33,7 @@ export default defineConfig({
       output: {
         exports: 'named',
         globals: {
-          vue: 'Vue'
+          vue: 'Vue',
         },
         assetFileNames: (chunkInfo) => {
           if(chunkInfo.name === 'style.css') {

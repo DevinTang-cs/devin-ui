@@ -3,15 +3,16 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "types": "./dist/types/index.d.ts",
   "files": [
     "dist"
   ],
-  "main": "./dist/devin-ui.umd.cjs",
-  "module": "./dist/devin-ui.js",
+  "main": "./dist/umd/devin-ui.umd.cjs",
+  "module": "./dist/es/devin-ui.js",
   "exports": {
     ".": {
-      "import": "./dist/devin-ui.js",
-      "require": "./dist/devin-ui.umd.cjs"
+      "import": "./dist/es/devin-ui.js",
+      "require": "./dist/umd/devin-ui.umd.cjs"
     }
   },
   "engines": {
@@ -19,9 +20,11 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "run-p type-check \"build-only {@}\" --",
+    "build": "run-p build-es build-umd",
     "preview": "vite preview",
     "build-only": "vite build",
+    "build-umd": "vite build --config vite.umd.config.ts",
+    "build-es": "vite build --config vite.es.config.ts",
     "type-check": "vue-tsc --build",
     "lint": "eslint . --fix --cache",
     "docs:dev": "vitepress dev docs",
