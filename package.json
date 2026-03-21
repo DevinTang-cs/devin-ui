@@ -7,12 +7,17 @@
   "files": [
     "dist"
   ],
+  "sideEffects": ["dist/index.css"],
   "main": "./dist/umd/devin-ui.umd.cjs",
   "module": "./dist/es/devin-ui.js",
   "exports": {
     ".": {
       "import": "./dist/es/devin-ui.js",
       "require": "./dist/umd/devin-ui.umd.cjs"
+    },
+    "./dist/": {
+      "import": "./dist/",
+      "require": "./dist/"
     }
   },
   "engines": {
@@ -20,16 +25,17 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "run-p build-es build-umd",
+    "build": "npm run build-only && npm run move-style",
     "preview": "vite preview",
-    "build-only": "vite build",
+    "build-only": "run-p build-es build-umd",
     "build-umd": "vite build --config vite.umd.config.ts",
     "build-es": "vite build --config vite.es.config.ts",
     "type-check": "vue-tsc --build",
     "lint": "eslint . --fix --cache",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "move-style": "move-file dist/es/devin-ui.css dist/index.css"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.1.0",
@@ -37,10 +43,13 @@
     "@fortawesome/vue-fontawesome": "^3.1.3",
     "async-validator": "^4.2.5",
     "lodash-es": "^4.17.23",
+    "axios": "^1.13.4",
+    "@popperjs/core": "^2.11.8"
+  },
+  "peerDependencies": {
     "vue": "^3.5.26"
   },
   "devDependencies": {
-    "@popperjs/core": "^2.11.8",
     "@rollup/plugin-json": "^6.1.0",
     "@tsconfig/node24": "^24.0.3",
     "@types/lodash-es": "^4.17.12",
@@ -52,7 +61,6 @@
     "@vue/eslint-config-typescript": "^14.6.0",
     "@vue/test-utils": "^2.4.6",
     "@vue/tsconfig": "^0.8.1",
-    "axios": "^1.13.4",
     "eslint": "^9.39.2",
     "eslint-plugin-vue": "~10.6.2",
     "jiti": "^2.6.1",
@@ -69,6 +77,7 @@
     "vite-plugin-vue-devtools": "^8.0.5",
     "vitepress": "^2.0.0-alpha.16",
     "vitest": "^4.0.18",
-    "vue-tsc": "^3.2.2"
+    "vue-tsc": "^3.2.2",
+    "vue": "^3.5.26"
   }
 }
