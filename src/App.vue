@@ -358,7 +358,7 @@ const reset = () => {
     </DeForm>
     <p>
       model:
-      <pre>{{ model }}</pre>
+      <span>{{ model }}</span>
     </p>
   </div>
 </template>
