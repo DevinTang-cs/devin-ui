@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 import { omit } from "lodash-es";
-import type { FontAwesomeIconProps } from "./type";
+import type { FontAwesomeIconProps } from "./types";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 import { computed } from "vue";
 
