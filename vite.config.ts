@@ -34,8 +34,14 @@ export default defineConfig({
         exports: 'named',
         globals: {
           vue: 'Vue'
+        },
+        assetFileNames: (chunkInfo) => {
+          if(chunkInfo.name === 'style.css') {
+            return 'devin-ui.css'
+          }
+          return chunkInfo.name as string
         }
-      }
+      },
     },
   }
 })
