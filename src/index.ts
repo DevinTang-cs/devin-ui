@@ -9,6 +9,7 @@ import Message from "./components/Message";
 import Select from "./components/Select";
 import Switch from "./components/Switch";
 import Tooltip from "./components/Tooltip";
+import './styles/index.css'
 
 const components = [
   Button,
